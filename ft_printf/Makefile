@@ -12,7 +12,6 @@ OBJS = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS) $(LIBFT)
-	cp $(LIBFT) $(NAME)
 	ar rcs $(NAME) $(OBJS) $(LIBFT)
 
 $(LIBFT):

@@ -1,11 +1,161 @@
 *This project has been created as part of the 42 curriculum by pde-lemo, pde-paiv.*
 
-• A “Description” section that clearly presents the project, including its goal and a
-brief overview.
+<h1>Push_swap</h1>
 
-• An “Instructions” section containing any relevant information about compilation,
-installation, and/or execution.
+*Sorting data using a limited set of stack operations.*
 
-• A “Resources” section listing classic references related to the topic (documen-
-tation, articles, tutorials, etc.), as well as a description of how AI was used —
-specifying for which tasks and which parts of the project.
+<ul>
+	<li><a href="#Description">Description</a></li>
+	<li><a href="#Features">Features</a></li>
+	<li><a href="#Instructions">Instructions</a></li>
+	<li><a href="#Resources">Resources</a></li>
+</ul>
+
+<h2 id="Description">Description</h2>
+
+Push_swap is a 42 School project focused on algorithm design, sorting strategies, and optimization.
+
+The goal of the project is to sort a stack of integers using a second auxiliary stack and a restricted set of operations, while minimizing the total number of instructions.
+
+The program receives a list of integers as arguments, validates the input, and generates a sequence of operations that sorts the numbers in ascending order in stack A.
+
+<h2>Features</h2>
+The project uses two stacks:
+
+| | |
+| - | - |
+| Stack A | Contains the initial list of integers and is the destination stack for the sorted result.
+| Stack B | An auxiliary stack used to temporarily store and reorganize elements during sorting.
+
+<br>
+
+Only the following operations are allowed:
+| Operation	| Description |
+| - | - |
+sa / sb | Swap the first two elements of stack A / B.
+ss	| Swap the first two elements of both stacks.
+pa / pb	| Push the top element from one stack to the other.
+ra / rb	| Rotate a stack upwards (first element becomes last).
+rr	| Rotate both stacks upwards.
+rra / rrb	| Reverse rotate a stack (last element becomes first).
+rrr	| Reverse rotate both stacks.
+
+<h3>Sorting algorithms</h3>
+
+This implementation includes four algorithm modes:
+
+| | |
+| - | - |
+| SIMPLE | A basic sorting strategy intended for small disorder inputs.
+| MEDIUM | A chunk-based sorting algorithm that divides the numbers into smaller groups to optimize their movement between stacks.
+| COMPLEX | An LSD Radix Sort implementation using indexed values to sort numbers efficiently.
+| ADAPTIVE | Automatically selects a sorting strategy according to the initial disorder of the stack.
+
+<h3>Disorder calculation</h3>
+
+The project calculates the initial disorder of Stack A to estimate how far the input is from being sorted.
+
+Disorder is calculated by comparing pairs of elements and counting how many are out of ascending order:
+
+<pre><code>disorder = misplaced_pairs / total_pairs</code></pre>
+
+This value can be used by the adaptive algorithm to select an appropriate sorting strategy.
+
+<h3>Additional features</h3>
+Input validation, including integer range checks.<br>
+Detection of duplicate values.<br>
+Support for multiple arguments and space-separated numbers.<br>
+Algorithm selection through command-line options.<br>
+Optional benchmarking mode.<br>
+Custom stack implementation using linked lists.<br>
+Integer indexing to simplify sorting operations.<br>
+
+<h2 id="Instructions">Instructions</h2>
+Requirements<br>
+GCC or another C compiler.<br>
+GNU Make.<br>
+A Unix-based environment (Linux or macOS).<br>
+<h3>Compilation</h3>
+Clone the repository:<br>
+bash
+<pre><code>git clone < your-repository-url ></code></pre>
+
+
+Compile the project:<br>
+bash
+<pre><code>make</pre></code>
+
+
+*This generates the push_swap executable.*
+
+<h3>Execution</h3>
+
+Run the program by passing integers as arguments:<br>
+bash
+<pre><code>./push_swap 4 67 3 87 23</pre></code>
+
+You can also pass multiple integers in a single quoted argument:<br>
+bash
+<pre><code>./push_swap "4 67 3 87 23"</pre></code>
+
+*The program outputs the sequence of operations required to sort Stack A.*
+
+<h3>Algorithm selection</h3>
+
+You can specify which sorting algorithm to use:<br>
+bash
+<pre><code>./push_swap --simple 4 67 3 87 23
+./push_swap --medium 4 67 3 87 23
+./push_swap --complex 4 67 3 87 23
+./push_swap --adaptive 4 67 3 87 23</pre></code>
+
+
+*If no algorithm is specified, the program uses its default algorithm selection mechanism based on the input disorder.*
+
+<h3>Benchmark mode</h3>
+
+Benchmark mode allows you to evaluate the sorting algorithm's performance and compare the number of operations generated.<br>
+bash
+<pre><code>./push_swap --bench 4 67 3 87 23</pre></code>
+
+*Note: Adapt the command-line options above to match the exact flags implemented in your argument parser.*
+
+<h3>Cleaning</h3>
+
+Remove object files:<br>
+bash
+<pre><code>make clean</pre></code>
+
+
+Remove object files and the executable:<br>
+bash
+<pre><code>make fclean</pre></code>
+
+
+Recompile everything:<br>
+bash
+<pre><code>make re</pre></code>
+
+<h2 id="Resources">Resources</h2>
+
+The following resources were useful for understanding the concepts behind this project and developing its sorting strategies.
+
+Documentation and references<br>
+42 School – Project guidelines and subject documentation.<br>
+C Programming Language – C language reference.<br>
+Linked Lists – Understanding linked-list data structures.<br>
+Bubble Sort – Basic sorting algorithm concepts.<br>
+Radix Sort – Understanding LSD Radix Sort.<br>
+Big O Notation – Algorithm complexity and performance analysis.<br>
+AI usage<br>
+
+AI tools were used as supplementary resources during the development of this project.
+
+Their use was focused on:
+
+Documentation: Helping structure and write this README file.<br>
+Concept clarification: Understanding sorting algorithms, particularly Radix Sort and chunk-based sorting.<br>
+Code review: Discussing possible improvements in code organization, readability, and implementation.<br>
+Debugging assistance: Helping understand potential edge cases and identify possible problems during development.<br>
+
+All implementation decisions, code integration, testing, and final validation were carried out by the group.<br>
