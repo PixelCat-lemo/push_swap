@@ -6,11 +6,17 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:16:08 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/27 17:40:20 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 09:56:04 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+int	print_benchmark(t_data *data)
+{
+	decimal_disorder(data->disorder, 1);
+	printstratagy(data);
+}
 
 int	decimal_disorder(float num, int fd)
 {
@@ -39,15 +45,23 @@ int	printstratagy(t_data *data)
 	else if (data->algorithm == ADAPTIVE)
 	{
 		if (data->disorder < 0.2)
-			ft_printf("[bench] strategy: ADAPTIVE / %s\n", "O(n2)");
+			ft_printf("[bench] strategy: ADAPTIVE / O(n2)\n");
 		if (data->disorder >= 0.2 && data->disorder < 0.5)
-			ft_printf("[bench] strategy: ADAPTIVE / %s\n", "O(n√n)");
+			ft_printf("[bench] strategy: ADAPTIVE / O(n√n)\n");
 		if (data->disorder >= 0.5)
-			ft_printf("[bench] strategy: ADAPTIVE / %s\n", "O(n log n)");
+			ft_printf("[bench] strategy: ADAPTIVE / O(n log n)\n");
 	}
 }
 
-// int	oprationtotal()
-// {
-// 	ft_printf("[bench] total\n");
-// }
+int	total_ops(const unsigned int total)
+{
+	ft_printf("[bench] total_ops: %i\n", total);
+}
+
+int	movescount(t_data data)
+{
+	ft_printf("[bench] sa: %i sb: %i ss: %i pa: %i pb: %i\n",
+		sa, sb, ss, pa, pb);
+	ft_printf("[bench] ra: %i rb: %i rr: %i rra: %i rrb: %i rrr: %i\n",
+		sa, sb, ss, pa, pb, rrr);
+}

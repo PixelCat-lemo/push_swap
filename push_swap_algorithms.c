@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:19:52 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/27 17:40:20 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:38:40 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@ int	choose_algorithm(t_data *data)
 {
 	if (data->algorithm == SIMPLE)
 		simplealgorithm(data);
-	if (data->algorithm == MEDIUM)
+	else if (data->algorithm == MEDIUM)
 		mediumalgorithm(data);
-	if (data->algorithm == COMPLEX)
+	else if (data->algorithm == COMPLEX)
 		complexalgorithm(data);
-	if (data->algorithm == ADAPTIVE)
+	else if (data->algorithm == ADAPTIVE)
 	{
 		if (data->disorder < 0.2)
 			simplealgorithm(data);
@@ -42,7 +42,7 @@ t_data	simplealgorithm(t_data *data)
 	int	loop1;
 	int	loop2;
 
-	total = ft_lstsize(data->a);
+	total = ft_stacksize(data->a);
 	loop1 = 0;
 	while (loop1 < total - 1)
 	{
@@ -57,14 +57,16 @@ t_data	simplealgorithm(t_data *data)
 		rra(data->a);
 		loop1++;
 	}
+	total_ops(loop1);
+	print_benchmark(data, data->disorder);
 }
 
 t_data	mediumalgorithm(t_data *data)
 {
-	
+	total_ops();
 }
 
 t_data	complexalgorithm(t_data *data)
 {
-	
+	total_ops();
 }

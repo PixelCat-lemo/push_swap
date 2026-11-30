@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:45:02 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/27 17:40:21 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:38:06 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,17 +31,16 @@ int	main(int argc, char **argv)
 		return (1);
 	if (!parse_input(argc, argv, data))
 	{
-		ft_lstclear(&data->a, free);
+		ft_stackclear(&data->a, free);
 		write(2, "Error\n", 6);
 		return (1);
 	}
-	disordercalc(data->a);
+	data->disorder = disordercalc(data->a);
 	choose_algorithm(data);
-	print_benchmark(data, data->disorder);
 	return (ft_lstclear(data, free), 0);
 }
 
-t_data	*init_data(void)
+static t_data	*init_data(void)
 {
 	t_data	*data;
 
@@ -53,6 +52,7 @@ t_data	*init_data(void)
 	data->bench = 0;
 	data->disorder = 0.0;
 	data->algorithm = ADAPTIVE;
+	data->bench = 0;
 	return (data);
 }
 

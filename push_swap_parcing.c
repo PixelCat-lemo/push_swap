@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:21:14 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/27 17:40:21 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 10:38:59 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ static int	parse_algorithm(char *arg, t_data *data)
 		data->algorithm = COMPLEX;
 	else if (ft_strcmp(arg, "--adaptive") == 0)
 		data->algorithm = ADAPTIVE;
+	else if (ft_strcmp(arg, "--bench") == 0)
+		data->bench = 1;
 	else
 		return (0);
 	return (1);
@@ -64,10 +66,10 @@ static int	parce_arguments(char *arg, t_data *data)
 	{
 		if (!is_valid_int(arr[index], &value) || has_duplicate(data->a, value))
 			return (free_split(arr), 0);
-		new_node = ft_lstnew(value);
+		new_node = ft_stacknew(value);
 		if (!new_node)
 			return (free_split(arr), 0);
-		ft_lstadd_back(&data->a, new_node);
+		ft_stackadd_back(&data->a, new_node);
 		index++;
 	}
 	return (free_split(arr), 1);
