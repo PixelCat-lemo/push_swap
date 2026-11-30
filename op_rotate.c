@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:47 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/27 17:40:20 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:12:48 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,16 +30,30 @@ static int	rotate(t_stack **stack)
 
 void	ra(t_data *data)
 {
-	rotate(&data->a);
+	if (rotate(&data->a))
+	{
+		ft_printf(1, "ra");
+		data->moves->total_ops =+ 1;
+		data->moves->ra_ops =+ 1;
+	}
 }
 
 void	rb(t_data *data)
 {
-	rotate(&data->b);
+	if (rotate(&data->b))
+	{
+		ft_printf(1, "rb");
+		data->moves->total_ops =+ 1;
+		data->moves->rb_ops =+ 1;
+	}
 }
 
 void	rr(t_data *data)
 {
-	rotate(&data->a);
-	rotate(&data->b);
+	if (rotate(&data->a) | rotate(&data->b))
+	{
+		ft_printf(1, "rr");
+		data->moves->total_ops =+ 1;
+		data->moves->rr_ops =+ 1;
+	}
 }

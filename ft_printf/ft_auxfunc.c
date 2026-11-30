@@ -6,13 +6,13 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:46:18 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/20 12:22:11 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:49:52 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putnbr_hexa(unsigned long n, char type)
+int	ft_putnbr_hexa(unsigned long n, char type, int fd)
 {
 	char	*base;
 	int		count;
@@ -24,31 +24,31 @@ int	ft_putnbr_hexa(unsigned long n, char type)
 	else if (type == 'x')
 		base = "0123456789abcdef";
 	if (n >= 16)
-		count += ft_putnbr_hexa(n / 16, type);
-	ft_putchar_fd(base[n % 16], 1);
+		count += ft_putnbr_hexa(n / 16, type, fd);
+	ft_putchar_fd(base[n % 16], fd);
 	return (count + 1);
 }
 
-int	ft_putptr(void *ptr)
+int	ft_putptr(void *ptr, int fd)
 {
 	unsigned long	count;
 
 	if (!ptr)
-		return (ft_putstr_len("(nil)"));
+		return (ft_putstr_len("(nil)", fd));
 	count = 0;
-	count += ft_putstr_len("0x");
-	count += ft_putnbr_hexa((unsigned long)ptr, 'x');
+	count += ft_putstr_len("0x", fd);
+	count += ft_putnbr_hexa((unsigned long)ptr, 'x', fd);
 	return (count);
 }
 
-int	ft_putstr_len(char *s)
+int	ft_putstr_len(char *s, int fd)
 {
 	int	len;
 
 	if (!s)
-		return (ft_putstr_len("(null)"));
+		return (ft_putstr_len("(null)", fd), fd);
 	len = ft_strlen(s);
-	ft_putstr_fd(s, 1);
+	ft_putstr_fd(s, fd);
 	return (len);
 }
 

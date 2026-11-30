@@ -6,11 +6,11 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:19:52 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/30 10:38:40 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 18:11:44 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-// Simple: Bubble sort adaptation
+// Simple: min extraction
 // Medium: Chunk-based sorting
 // Complex: LSD Radix Sort
 
@@ -36,29 +36,42 @@ int	choose_algorithm(t_data *data)
 	return (0);
 }
 
-t_data	simplealgorithm(t_data *data)
+void	simplealgorithm(t_data *data)	// min extraction
 {
-	int	total;
-	int	loop1;
-	int	loop2;
+	int		i;
+	int		size;
+	int 	max;
+	int		pos;
+	t_stack	*temp;
 
-	total = ft_stacksize(data->a);
-	loop1 = 0;
-	while (loop1 < total - 1)
+	i = 0;
+	size = ft_stacksize(data->a);
+	max = size;
+	pos = 1;
+	temp = data->a;
+	while (i < (max - 2))
 	{
-		loop2 = 0;
-		while (loop2 < total - loop1 - 1)
+		while (temp->index != i)
 		{
-			if (data->a->value > data->a->next->value)
-				sa(data->a);
-			ra(data->a);
-			loop2++;
+			temp = temp->next;
+			pos++;
 		}
-		rra(data->a);
-		loop1++;
+		if (pos < (size / 2))
+			while (data->a->index != i)
+				ra(data);
+		else
+			while (data->a->index != i)
+				rra(data);
+		pb(data);
+		i++;
+		size--;
+		pos = 1;
+		temp = data->a;
 	}
-	total_ops(loop1);
-	print_benchmark(data, data->disorder);
+	if (data->a->index != i)
+		sa(data);
+	while (data->b)
+		pa(data);
 }
 
 t_data	mediumalgorithm(t_data *data)

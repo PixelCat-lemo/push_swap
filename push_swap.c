@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:45:02 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/30 10:38:06 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/11/30 17:37:30 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static t_data	*init_data(void)
 	return (data);
 }
 
-float	disordercalc(t_stack *a)
+double	disordercalc(t_stack *a)
 {
 	int		disorder;
 	int		total;
@@ -79,5 +79,5 @@ float	disordercalc(t_stack *a)
 		temp = temp->next;
 		temp_comp = temp->next;
 	}
-	return ((float)disorder / (float)total);
+	return ((double)disorder / (double)total);
 }
