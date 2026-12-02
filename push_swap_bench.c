@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bench.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:16:08 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/30 18:12:48 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/02 15:25:09 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,12 @@
 int	print_benchmark(t_data *data)
 {
 	decimal_disorder(data->disorder);
-	printstratagy(data);
+	print_stratagy(data);
+	movescount(data);
+	return (0);
 }
 
-int	decimal_disorder(double num)
+static int	decimal_disorder(double num)
 {
 	int	percentage;
 	int	integer;
@@ -34,7 +36,7 @@ int	decimal_disorder(double num)
 	return (0);
 }
 
-int	printstratagy(t_data *data)
+static int	print_stratagy(t_data *data)
 {
 	if (data->algorithm == SIMPLE)
 		ft_printf(2, "[bench] strategy: SIMPLE / O(n2)\n");
@@ -53,11 +55,13 @@ int	printstratagy(t_data *data)
 	}
 }
 
-int	movescount(t_data data)
+int	movescount(t_data *data)
 {
-	ft_printf(2, "[bench] total_ops: %i\n", data.moves.total_ops);
+	ft_printf(2, "[bench] total_ops: %i\n", data->moves.total_ops);
 	ft_printf(2, "[bench] sa: %i sb: %i ss: %i pa: %i pb: %i\n",
-		sa, sb, ss, pa, pb);
+		data->moves.sa_ops, data->moves.sb_ops, data->moves.ss_ops,
+		data->moves.pa_ops, data->moves.pb_ops);
 	ft_printf(2, "[bench] ra: %i rb: %i rr: %i rra: %i rrb: %i rrr: %i\n",
-		sa, sb, ss, pa, pb, rrr);
+		data->moves.ra_ops, data->moves.rb_ops, data->moves.rr_ops,
+		data->moves.rra_ops, data->moves.rrb_ops, data->moves.rrr_ops);
 }

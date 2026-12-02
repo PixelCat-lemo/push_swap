@@ -6,19 +6,19 @@ FTPRINT_DIR = ./ft_printf
 FTPRINT = $(FTPRINT_DIR)/libftprintf.a
 INCLUDES = -I. -I$(FTPRINT_DIR)
 
-SRCS = 
+SRCS = $(wildcard *.c)
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS) $(FTPRINT)
-	ar rcs $(NAME) $(OBJS) $(FTPRINT)
+	$(CC) $(CFLAGS) $(OBJS) $(FTPRINT) -o $(NAME)
 
 $(FTPRINT):
 	$(MAKE) -C $(FTPRINT_DIR)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:
 	rm -f $(OBJS)
