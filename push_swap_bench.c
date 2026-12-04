@@ -15,7 +15,7 @@
 int	print_benchmark(t_data *data)
 {
 	decimal_disorder(data->disorder);
-	print_stratagy(data);
+	print_strategy(data);
 	movescount(data);
 	return (0);
 }
@@ -36,7 +36,7 @@ static int	decimal_disorder(double num)
 	return (0);
 }
 
-static int	print_stratagy(t_data *data)
+static int	print_strategy(t_data *data)
 {
 	if (data->algorithm == SIMPLE)
 		ft_printf(2, "[bench] strategy: SIMPLE / O(n2)\n");
@@ -48,14 +48,15 @@ static int	print_stratagy(t_data *data)
 	{
 		if (data->disorder < 0.2)
 			ft_printf(2, "[bench] strategy: ADAPTIVE / O(n2)\n");
-		if (data->disorder >= 0.2 && data->disorder < 0.5)
+		else if (data->disorder >= 0.2 && data->disorder < 0.5)
 			ft_printf(2, "[bench] strategy: ADAPTIVE / O(n√n)\n");
-		if (data->disorder >= 0.5)
+		else
 			ft_printf(2, "[bench] strategy: ADAPTIVE / O(n log n)\n");
 	}
+	return (0);
 }
 
-int	movescount(t_data *data)
+static int	movescount(t_data *data)
 {
 	ft_printf(2, "[bench] total_ops: %i\n", data->moves.total_ops);
 	ft_printf(2, "[bench] sa: %i sb: %i ss: %i pa: %i pb: %i\n",
@@ -64,4 +65,5 @@ int	movescount(t_data *data)
 	ft_printf(2, "[bench] ra: %i rb: %i rr: %i rra: %i rrb: %i rrr: %i\n",
 		data->moves.ra_ops, data->moves.rb_ops, data->moves.rr_ops,
 		data->moves.rra_ops, data->moves.rrb_ops, data->moves.rrr_ops);
+	return (0);
 }

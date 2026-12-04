@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:45:02 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/30 17:37:30 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:20:09 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,15 +44,10 @@ static t_data	*init_data(void)
 {
 	t_data	*data;
 
-	data = malloc(sizeof(t_data));
+	data = calloc(1, sizeof(t_data));
 	if (!data)
 		return (NULL);
-	data->a = NULL;
-	data->b = NULL;
-	data->bench = 0;
-	data->disorder = 0.0;
 	data->algorithm = ADAPTIVE;
-	data->bench = 0;
 	return (data);
 }
 

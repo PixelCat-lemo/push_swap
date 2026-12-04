@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:21:14 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/30 10:38:59 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:46:01 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ int	parse_input(int argc, char **argv, t_data *data)
 				return (0);
 			algorithm_selected = 1;
 		}
+		if (ft_strcmp(argv[index], "--bench") == 0)
+			data->bench = 1;
 		else if (!parce_arguments(argv[index], data))
 			return (0);
 		index++;
@@ -44,8 +46,6 @@ static int	parse_algorithm(char *arg, t_data *data)
 		data->algorithm = COMPLEX;
 	else if (ft_strcmp(arg, "--adaptive") == 0)
 		data->algorithm = ADAPTIVE;
-	else if (ft_strcmp(arg, "--bench") == 0)
-		data->bench = 1;
 	else
 		return (0);
 	return (1);
@@ -106,11 +106,14 @@ static int	is_valid_int(char *s, int *out)
 
 static int	has_duplicate(t_data *data, int value)
 {
-	while (data->a)
+	t_stack	*current;
+
+	current = data->a;
+	while (current)
 	{
-		if (data->a->value == value)
+		if (current->value == value)
 			return (1);
-		data->a = data->a->next;
+		current = current->next;
 	}
 	return (0);
 }

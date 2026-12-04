@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:58:30 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/11/30 17:26:22 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/04 17:46:01 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,7 @@ static int		has_duplicate(t_data *data, int value);
 
 /*========================push_swap_index.c=========================*/
 
-void	indexer(t_data *data);	// indexes the values in stack a;
+void			indexer(t_data *data);	// indexes the values in stack a;
 
 /*===========================push_swap.c============================*/
 /*recives argc and argv and its the first called*/
@@ -118,19 +118,29 @@ static t_data	*init_data(void);
 /* calculates the disorder of the list*/
 double			disordercalc(t_stack *a);
 
-/*========================push_swap_parcing.c========================*/
+/*=======================push_swap_alg_simple.c========================*/
+
+//	min/max extraction algorithm
+void			simplealgorithm(t_data *data);
+
+/*========================push_swap_alg_utils.c========================*/
 
 /*checks the mode the user choose, else uses the disorder*/
 int				choose_algorithm(t_data *data);
 
-/*Min/max extraction*/
-t_data			simplealgorithm(t_data *data);
+// extracts node to dest (a or b) based on distance from the top (pos) 
+// (use negative pos for reverse rotations)
+void			extract(t_data *data, int pos, char dest);
+
+//	checks shortest distance from stack head for node of index i
+//	use return value as pos for extract function
+int				pos(t_stack *temp, int i, int size);
 
 /*Chunk-based sorting*/
-t_data			mediumalgorithm(t_data *data);
+void			mediumalgorithm(t_data *data);
 
 /*LSD Radix Sort*/
-t_data			complexalgorithm(t_data *data);
+void			complexalgorithm(t_data *data);
 
 /*=====================list functions reworked======================*/
 t_data			*ft_stacknew(int value);
@@ -139,8 +149,10 @@ void			ft_stackadd_front(t_stack **stack, t_stack *new);
 
 void			ft_stackadd_back(t_stack **stack, t_stack *new);
 
-int				ft_stacksize(t_stack *stack);
+void			ft_stackclear(t_stack **stack, void (*del)(void*));
 
-int				ft_stackdelone(t_stack *stack);
+void			ft_stackdelone(t_stack *stack, void (*del)(void*));
+
+unsigned int	ft_stacksize(t_stack *stack);
 
 #endif

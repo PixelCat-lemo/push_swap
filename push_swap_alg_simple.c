@@ -6,75 +6,104 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:21:07 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/02 15:22:25 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/04 16:19:21 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	sortcheck(t_stack *temp, int i)
+static int	target(int min_pos, int max_pos, int *max_check)
 {
-	while (temp)
+	int		min_temp;
+	int		max_temp;
+
+	if (min_pos >= 0)
+		min_temp = min_pos;
+	else
+		min_temp = -min_pos;
+	if (max_pos >= 0)
+		max_temp = max_pos;
+	else
+		max_temp = -max_pos;
+	if (min_temp <= (max_temp + 2))
 	{
-		if (temp->index != i)
+		*max_check = 0;
+		return (min_pos);
+	}
+	else
+	{
+		*max_check = 1;
+		return (max_pos);
+	}
+}
+
+static int	sort_check(t_stack *stack, int min, int max, int max_count)
+{
+	int		size;
+
+	size = max - min + 1;
+	while (min <= max)
+	{
+		if (min == stack->index)
+		{
+			min++;
+			stack = stack->next;
+		}
+		else
+			return (0);
+	}
+	if (size > (max_count / 2))
+		return (1);
+	else
+		return (0);
+}
+
+static int	extraction_loop(t_data *data, int s, int *max_count)
+{
+	int		min;
+	int		max;
+	int		p;
+	int		max_check;
+
+	min = 0;
+	max = s - 1;
+	max_check = 0;
+	while (min <= max)
+	{
+		if (sort_check(data->a, min, max, *max_count))
 			return (1);
-		i++;
-		temp = temp->next;
+		p = target(pos(data->a, min, s), pos(data->a, max, s), &max_check);
+		extract(data, p, 'b');
+		if (!max_check)
+			min++;
+		else
+		{
+			rb(data);
+			max--;
+			(*max_count)++;
+		}
+		s = max - min + 1;
 	}
 	return (0);
 }
 
 void	simplealgorithm(t_data *data)
 {
-	int		i;
 	int		size;
-	int		max;
-	int		pos;
-	t_stack	*temp;
+	int		max_count;
 
-	i = 0;
 	size = ft_stacksize(data->a);
-	max = size;
-	pos = 0;
-	temp = data->a;
-	while (i < (max - 2) && sortcheck(temp, i))
-	{
-		while (temp->index != i)
+	max_count = 0;
+	if (!extraction_loop(data, size, &max_count))
+		while (max_count--)
+			rrb(data);
+	else
+		while (max_count--)
 		{
-			temp = temp->next;
-			pos++;
+			rrb(data);
+			pa(data);
+			ra(data);
 		}
-		if (pos <= (size / 2))
-			while (data->a->index != i)
-				ra(data);
-		else
-			while (data->a->index != i)
-				rra(data);
-		pb(data);
-		i++;
-		size--;
-		pos = 0;
-		temp = data->a;
-	}
-	if (data->a->index != i)
-		sa(data);
 	while (data->b)
 		pa(data);
-}
-
-static void	extract()
-{
-
-}
-
-static int	sortcheck(int i, t_stack *temp)
-{
-	while (temp)
-	{
-		if (temp->index != i)
-			return (1);
-		i++;
-		temp = temp->next;
-	}
-	return (0);
 }
