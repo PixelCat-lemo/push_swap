@@ -6,11 +6,25 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:35:58 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/04 17:47:23 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:56:31 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	push_back_sorted(t_data *data, size_t size)
+{
+	int	position;
+
+	while (size > 0)
+	{
+		position = pos(data->b, size - 1, ft_stacksize(data->b));
+		if (position == INT_MAX)
+			return ;
+		extract(data, position, 'a');
+		size--;
+	}
+}
 
 static size_t	count_chunk(t_stack *a, size_t start, size_t end)
 {
@@ -41,23 +55,30 @@ static int	find_closest_chunk(t_data *data, size_t start, size_t end)
 		if ((size_t)temp->index >= start && (size_t)temp->index <= end)
 		{
 			position = pos(data->a, temp->index, size);
-			if (abs(position) < abs(best))
+			if (position == INT_MAX)
+				return (INT_MAX);
+			if (best == INT_MAX || ft_abs(position) < ft_abs(best))
 				best = position;
 		}
 		temp = temp->next;
 	}
 	return (best);
 }
+
 static void	push_chunk(t_data *data, size_t start, size_t end)
 {
 	size_t	remaining;
 	int		position;
+	size_t	middle;
 
 	remaining = count_chunk(data->a, start, end);
+	middle = start + (end - start) / 2;
 	while (remaining > 0)
 	{
 		position = find_closest_chunk(data, start, end);
 		extract(data, position, 'b');
+		if (data->b && (size_t)data->b->index < middle)
+			rb(data);
 		remaining--;
 	}
 }
@@ -71,8 +92,6 @@ void	mediumalgorithm(t_data *data)
 	size_t	end;
 
 	lstasize = ft_stacksize(data->a);
-	if (lstasize == 2)
-		return (sa(data));
 	nbchunks = ft_sqrt(lstasize);
 	chunksize = (lstasize + nbchunks - 1) / nbchunks;
 	start = 0;
@@ -84,4 +103,7 @@ void	mediumalgorithm(t_data *data)
 		push_chunk(data, start, end);
 		start += chunksize;
 	}
+	push_back_sorted(data, lstasize);
+	if (data->bench == 1)
+		print_benchmark(data);
 }

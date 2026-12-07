@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:28:12 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/02 13:40:40 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:38:19 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	sa(t_data *data)
 {
 	if (swap(&data->a))
 	{
-		ft_printf(1, "sa");
+		ft_printf(1, "sa\n");
 		data->moves.total_ops += 1;
 		data->moves.sa_ops += 1;
 	}
@@ -39,7 +39,7 @@ void	sb(t_data *data)
 {
 	if (swap(&data->b))
 	{
-		ft_printf(1, "sb");
+		ft_printf(1, "sb\n");
 		data->moves.total_ops += 1;
 		data->moves.sb_ops += 1;
 	}
@@ -49,7 +49,7 @@ void	ss(t_data *data)
 {
 	if (swap(&data->a) | swap(&data->b))
 	{
-		ft_printf(1, "ss");
+		ft_printf(1, "ss\n");
 		data->moves.total_ops += 1;
 		data->moves.ss_ops += 1;
 	}

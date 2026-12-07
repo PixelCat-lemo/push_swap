@@ -3,24 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_bench.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-paiv <pde-paiv@student.42lisboa.com>    +#+  +:+       +#+        */
+/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 16:16:08 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/02 15:25:09 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/07 12:13:59 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	print_benchmark(t_data *data)
-{
-	decimal_disorder(data->disorder);
-	print_strategy(data);
-	movescount(data);
-	return (0);
-}
-
-static int	decimal_disorder(double num)
+int	decimal_disorder(double num)
 {
 	int	percentage;
 	int	integer;
@@ -36,7 +28,7 @@ static int	decimal_disorder(double num)
 	return (0);
 }
 
-static int	print_strategy(t_data *data)
+int	print_strategy(t_data *data)
 {
 	if (data->algorithm == SIMPLE)
 		ft_printf(2, "[bench] strategy: SIMPLE / O(n2)\n");
@@ -56,7 +48,7 @@ static int	print_strategy(t_data *data)
 	return (0);
 }
 
-static int	movescount(t_data *data)
+int	movescount(t_data *data)
 {
 	ft_printf(2, "[bench] total_ops: %i\n", data->moves.total_ops);
 	ft_printf(2, "[bench] sa: %i sb: %i ss: %i pa: %i pb: %i\n",
@@ -65,5 +57,13 @@ static int	movescount(t_data *data)
 	ft_printf(2, "[bench] ra: %i rb: %i rr: %i rra: %i rrb: %i rrr: %i\n",
 		data->moves.ra_ops, data->moves.rb_ops, data->moves.rr_ops,
 		data->moves.rra_ops, data->moves.rrb_ops, data->moves.rrr_ops);
+	return (0);
+}
+
+int	print_benchmark(t_data *data)
+{
+	decimal_disorder(data->disorder);
+	print_strategy(data);
+	movescount(data);
 	return (0);
 }

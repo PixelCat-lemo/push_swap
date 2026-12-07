@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:21:07 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/04 16:19:21 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/07 15:46:35 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static int	target(int min_pos, int max_pos, int *max_check)
 	}
 }
 
-static int	sort_check(t_stack *stack, int min, int max, int max_count)
+static int	sort_check(t_stack *stack, int min, int max, int *max_count)
 {
 	int		size;
 
@@ -52,7 +52,7 @@ static int	sort_check(t_stack *stack, int min, int max, int max_count)
 		else
 			return (0);
 	}
-	if (size > (max_count / 2))
+	if (size > ((*max_count) / 2))
 		return (1);
 	else
 		return (0);
@@ -70,7 +70,7 @@ static int	extraction_loop(t_data *data, int s, int *max_count)
 	max_check = 0;
 	while (min <= max)
 	{
-		if (sort_check(data->a, min, max, *max_count))
+		if (sort_check(data->a, min, max, max_count))
 			return (1);
 		p = target(pos(data->a, min, s), pos(data->a, max, s), &max_check);
 		extract(data, p, 'b');
@@ -95,15 +95,23 @@ void	simplealgorithm(t_data *data)
 	size = ft_stacksize(data->a);
 	max_count = 0;
 	if (!extraction_loop(data, size, &max_count))
-		while (max_count--)
+	{
+		while (max_count)
+		{
 			rrb(data);
+			max_count--;
+		}
+	}
 	else
-		while (max_count--)
+	{
+		while (max_count)
 		{
 			rrb(data);
 			pa(data);
 			ra(data);
+			max_count--;
 		}
+	}
 	while (data->b)
 		pa(data);
 }

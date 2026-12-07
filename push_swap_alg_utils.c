@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:19:52 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/04 16:39:48 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:32:17 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,18 +65,15 @@ int	pos(t_stack *temp, int i, int size)
 	int		p;
 
 	p = 0;
-	while (temp->index != i)
+	while (temp && temp->index != i)
 	{
 		temp = temp->next;
 		p++;
 	}
+	if (!temp)
+		return (INT_MAX);
 	if (p <= (size / 2))
 		return (p);
 	else
 		return (-(size - p));
-}
-
-t_data	mediumalgorithm(t_data *data)
-{
-	total_ops();
 }

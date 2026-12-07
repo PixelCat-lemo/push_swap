@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:45:02 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/04 16:20:09 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/07 14:56:16 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,31 +20,11 @@
 // O(n√n)
 // O(n log n)
 // sort stack A
-int	main(int argc, char **argv)
-{
-	t_data	*data;
-
-	if (argc <= 1)
-		return (0);
-	data = init_data();
-	if (!data)
-		return (1);
-	if (!parse_input(argc, argv, data))
-	{
-		ft_stackclear(&data->a, free);
-		write(2, "Error\n", 6);
-		return (1);
-	}
-	data->disorder = disordercalc(data->a);
-	choose_algorithm(data);
-	return (ft_lstclear(data, free), 0);
-}
-
 static t_data	*init_data(void)
 {
 	t_data	*data;
 
-	data = calloc(1, sizeof(t_data));
+	data = ft_calloc(1, sizeof(t_data));
 	if (!data)
 		return (NULL);
 	data->algorithm = ADAPTIVE;
@@ -74,5 +54,30 @@ double	disordercalc(t_stack *a)
 		temp = temp->next;
 		temp_comp = temp->next;
 	}
+	if (disorder == 0)
+		return (0);
 	return ((double)disorder / (double)total);
+}
+
+int	main(int argc, char **argv)
+{
+	t_data	*data;
+
+	if (argc <= 1)
+		return (0);
+	data = init_data();
+	if (!data)
+		return (1);
+	if (!parse_input(argc, argv, data))
+	{
+		ft_stackclear(&data->a);
+		write(2, "Error\n", 6);
+		return (1);
+	}
+	data->disorder = disordercalc(data->a);
+	if (data->disorder == 0)
+		return (0);
+	indexer(data);
+	choose_algorithm(data);
+	return (ft_stackclear(&data->a), ft_stackclear(&data->b), 0);
 }
