@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:19:52 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 14:32:17 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:39:45 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,9 @@
 
 int	choose_algorithm(t_data *data)
 {
-	if (data->algorithm == SIMPLE)
+	if (ft_stacksize(data->a) <= 5)
+		complexalgorithm(data);
+	else if (data->algorithm == SIMPLE)
 		simplealgorithm(data);
 	else if (data->algorithm == MEDIUM)
 		mediumalgorithm(data);

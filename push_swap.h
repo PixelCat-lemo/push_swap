@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:58:30 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 16:56:30 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:00:46 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,7 +115,7 @@ void			indexer(t_data *data);	// indexes the values in stack a;
 int				main(int argc, char **argv);
 
 /*Used to initiate the data lst empty*/
-/*static t_data	*init_data(void);*/
+t_data			*init_data(void);
 
 /* calculates the disorder of the list*/
 double			disordercalc(t_stack *a);
@@ -124,6 +124,16 @@ double			disordercalc(t_stack *a);
 
 //	min/max extraction algorithm
 void			simplealgorithm(t_data *data);
+
+/*=======================push_swap_alg_medium.c========================*/
+
+//	chunk-based sorting algorithm
+void			mediumalgorithm(t_data *data);
+
+/*=======================push_swap_alg_complex.c=======================*/
+
+//	quicksort algorithm
+void			complexalgorithm(t_data *data);
 
 /*========================push_swap_alg_utils.c========================*/
 
@@ -137,12 +147,6 @@ void			extract(t_data *data, int pos, char dest);
 //	checks shortest distance from stack head for node of index i
 //	use return value as pos for extract function
 int				pos(t_stack *temp, int i, int size);
-
-/*Chunk-based sorting*/
-void			mediumalgorithm(t_data *data);
-
-/*LSD Radix Sort*/
-void			complexalgorithm(t_data *data);
 
 /*=====================list functions reworked======================*/
 t_stack			*ft_stacknew(int value);
@@ -168,5 +172,6 @@ int				print_strategy(t_data *data);
 int				movescount(t_data *data);
 unsigned long	ft_abs(unsigned long n);
 int				print_benchmark(t_data *data);
+void			free_data(t_data *data);
 
 #endif

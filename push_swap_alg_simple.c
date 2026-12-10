@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:21:07 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 15:46:35 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:09:58 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,22 +96,20 @@ void	simplealgorithm(t_data *data)
 	max_count = 0;
 	if (!extraction_loop(data, size, &max_count))
 	{
-		while (max_count)
-		{
+		while (max_count--)
 			rrb(data);
-			max_count--;
-		}
 	}
 	else
 	{
-		while (max_count)
+		while (max_count--)
 		{
 			rrb(data);
 			pa(data);
 			ra(data);
-			max_count--;
 		}
 	}
 	while (data->b)
 		pa(data);
+	if (data->bench == 1)
+		print_benchmark(data);
 }

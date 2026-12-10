@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:38:50 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 16:56:30 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:40:58 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,13 @@ void	free_split(char **arr)
 		i++;
 	}
 	free(arr);
+}
+
+void	free_data(t_data *data)
+{
+	ft_stackclear(&data->a);
+	ft_stackclear(&data->b);
+	free(data);
 }
 
 int	ft_sqrt(int nb)

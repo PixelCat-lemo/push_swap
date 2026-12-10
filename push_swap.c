@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:45:02 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 14:56:16 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 17:16:05 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 // O(n√n)
 // O(n log n)
 // sort stack A
-static t_data	*init_data(void)
+t_data	*init_data(void)
 {
 	t_data	*data;
 
@@ -71,13 +71,14 @@ int	main(int argc, char **argv)
 	if (!parse_input(argc, argv, data))
 	{
 		ft_stackclear(&data->a);
-		write(2, "Error\n", 6);
-		return (1);
+		return (ft_printf(2, "Error\n"), free(data), 1);
 	}
 	data->disorder = disordercalc(data->a);
-	if (data->disorder == 0)
-		return (0);
+	if (data->disorder == 0 && data->bench == 1)
+		return (print_benchmark(data), free_data(data), 0);
+	else if (data->disorder == 0)
+		return (free_data(data), 0);
 	indexer(data);
 	choose_algorithm(data);
-	return (ft_stackclear(&data->a), ft_stackclear(&data->b), 0);
+	return (ft_stackclear(&data->a), ft_stackclear(&data->b), free(data), 0);
 }
