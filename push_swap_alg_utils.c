@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_alg_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 14:19:52 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 18:39:45 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:20:02 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,21 +44,21 @@ void	extract(t_data *data, int pos, char dest)
 	{
 		if (pos > 0)
 			while (pos-- > 0)
-				rb(data);
+				rb(data, 1);
 		else if (pos < 0)
 			while (pos++ < 0)
-				rrb(data);
-		pa(data);
+				rrb(data, 1);
+		pa(data, 1);
 	}
 	else if (dest == 'b')
 	{
 		if (pos > 0)
 			while (pos-- > 0)
-				ra(data);
+				ra(data, 1);
 		else if (pos < 0)
 			while (pos++ < 0)
-				rra(data);
-		pb(data);
+				rra(data, 1);
+		pb(data, 1);
 	}
 }
 

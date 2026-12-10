@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_push.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:20:45 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 11:44:04 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:06:47 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ static int	push(t_stack **src, t_stack **dst)
 	return (1);
 }
 
-void	pa(t_data *data)
+void	pa(t_data *data, int out)
 {
-	if (push(&data->b, &data->a))
+	if (push(&data->b, &data->a) && out)
 	{
 		ft_printf(1, "pa\n");
 		data->moves.total_ops += 1;
@@ -35,9 +35,9 @@ void	pa(t_data *data)
 	}
 }
 
-void	pb(t_data *data)
+void	pb(t_data *data, int out)
 {
-	if (push(&data->a, &data->b))
+	if (push(&data->a, &data->b) && out)
 	{
 		ft_printf(1, "pb\n");
 		data->moves.total_ops += 1;

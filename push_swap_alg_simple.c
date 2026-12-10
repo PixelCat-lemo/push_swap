@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_alg_simple.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:21:07 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 10:09:58 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:20:34 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ static int	extraction_loop(t_data *data, int s, int *max_count)
 			min++;
 		else
 		{
-			rb(data);
+			rb(data, 1);
 			max--;
 			(*max_count)++;
 		}
@@ -97,19 +97,19 @@ void	simplealgorithm(t_data *data)
 	if (!extraction_loop(data, size, &max_count))
 	{
 		while (max_count--)
-			rrb(data);
+			rrb(data, 1);
 	}
 	else
 	{
 		while (max_count--)
 		{
-			rrb(data);
-			pa(data);
-			ra(data);
+			rrb(data, 1);
+			pa(data, 1);
+			ra(data, 1);
 		}
 	}
 	while (data->b)
-		pa(data);
+		pa(data, 1);
 	if (data->bench == 1)
 		print_benchmark(data);
 }

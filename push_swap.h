@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:58:30 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 18:00:46 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:30:46 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include <limits.h>
 # include <stdlib.h>
 # include <stdio.h>
+# include <unistd.h>
 # include "ft_printf/ft_printf.h"
 
 typedef struct s_stack
@@ -62,32 +63,38 @@ typedef struct s_data
 
 /*===========================op_swap.c=============================*/
 
-void			sa(t_data *data);	// swap first 2 elements of stack a
+void			sa(t_data *data, int out);	// swap first 2 elements of stack a
 
-void			sb(t_data *data);	// swap first 2 elements of stack b
+void			sb(t_data *data, int out);	// swap first 2 elements of stack b
 
-void			ss(t_data *data);	// sa and sb simultaneously
+void			ss(t_data *data, int out);	// sa and sb simultaneously
 
 /*===========================op_push.c=============================*/
+// push first element of stakc b to stack a
+void			pa(t_data *data, int out);
 
-void			pa(t_data *data);	// push first element of stakc b to stack a
-
-void			pb(t_data *data);	// push first element of stack a to stack b
+// push first element of stack a to stack b
+void			pb(t_data *data, int out);
 
 /*==========================op_rotate.c============================*/
-void			ra(t_data *data);	// shift up stack a elements
+// shift up stack a elements
+void			ra(t_data *data, int out);
 
-void			rb(t_data *data);	// shift up stack b elements
+// shift up stack b elements
+void			rb(t_data *data, int out);
 
-void			rr(t_data *data);	// ra and rb simultaneously
+// ra and rb simultaneously
+void			rr(t_data *data, int out);
 
 /*==========================op_rrotate.c===========================*/
+// shift down stack a elements
+void			rra(t_data *data, int out);
 
-void			rra(t_data *data);	// shift down stack a elements
+// shift down stack b elements
+void			rrb(t_data *data, int out);
 
-void			rrb(t_data *data);	// shift down stack b elements
-
-void			rrr(t_data *data);	// rra and rrb simultaneously
+// rra and rrb simultaneously
+void			rrr(t_data *data, int out);
 
 /*=====================push_swap_parcing.c=========================*/
 /*Process every argument passed to the program.*/
@@ -111,9 +118,6 @@ validate them, and add them to stack A. */
 void			indexer(t_data *data);	// indexes the values in stack a;
 
 /*===========================push_swap.c============================*/
-/*recives argc and argv and its the first called*/
-int				main(int argc, char **argv);
-
 /*Used to initiate the data lst empty*/
 t_data			*init_data(void);
 
@@ -121,22 +125,18 @@ t_data			*init_data(void);
 double			disordercalc(t_stack *a);
 
 /*=======================push_swap_alg_simple.c========================*/
-
 //	min/max extraction algorithm
 void			simplealgorithm(t_data *data);
 
 /*=======================push_swap_alg_medium.c========================*/
-
 //	chunk-based sorting algorithm
 void			mediumalgorithm(t_data *data);
 
 /*=======================push_swap_alg_complex.c=======================*/
-
 //	quicksort algorithm
 void			complexalgorithm(t_data *data);
 
 /*========================push_swap_alg_utils.c========================*/
-
 /*checks the mode the user choose, else uses the disorder*/
 int				choose_algorithm(t_data *data);
 
@@ -173,5 +173,6 @@ int				movescount(t_data *data);
 unsigned long	ft_abs(unsigned long n);
 int				print_benchmark(t_data *data);
 void			free_data(t_data *data);
+int				ft_strcmp(const char *s1, const char *s2);
 
 #endif

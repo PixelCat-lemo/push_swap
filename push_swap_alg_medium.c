@@ -6,7 +6,7 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:35:58 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 16:59:01 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:19:19 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ static void	push_chunk(t_data *data, size_t start, size_t end)
 		position = find_closest_chunk(data, start, end);
 		extract(data, position, 'b');
 		if (data->b && (size_t)data->b->index < middle)
-			rb(data);
+			rb(data, 1);
 		remaining--;
 	}
 }

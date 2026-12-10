@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_rotate.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:47 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 12:37:57 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:16:02 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,9 @@ static int	rotate(t_stack **stack)
 	return (1);
 }
 
-void	ra(t_data *data)
+void	ra(t_data *data, int out)
 {
-	if (rotate(&data->a))
+	if (rotate(&data->a) && out)
 	{
 		ft_printf(1, "ra\n");
 		data->moves.total_ops += 1;
@@ -38,9 +38,9 @@ void	ra(t_data *data)
 	}
 }
 
-void	rb(t_data *data)
+void	rb(t_data *data, int out)
 {
-	if (rotate(&data->b))
+	if (rotate(&data->b) && out)
 	{
 		ft_printf(1, "rb\n");
 		data->moves.total_ops += 1;
@@ -48,9 +48,9 @@ void	rb(t_data *data)
 	}
 }
 
-void	rr(t_data *data)
+void	rr(t_data *data, int out)
 {
-	if (rotate(&data->a) | rotate(&data->b))
+	if ((rotate(&data->a) | rotate(&data->b)) && out)
 	{
 		ft_printf(1, "rr\n");
 		data->moves.total_ops += 1;

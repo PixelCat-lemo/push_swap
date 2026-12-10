@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_alg_complex.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 16:38:57 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 10:06:54 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:18:57 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ static int	split(t_data *data, int min, int size, char target)
 		while (size--)
 		{
 			if (data->a->index < split)
-				pb(data);
+				pb(data, 1);
 			else
-				ra(data);
+				ra(data, 1);
 		}
 	}
 	else if (target == 'a')
@@ -34,9 +34,9 @@ static int	split(t_data *data, int min, int size, char target)
 		while (size--)
 		{
 			if (data->b->index >= split)
-				pa(data);
+				pa(data, 1);
 			else
-				rb(data);
+				rb(data, 1);
 		}
 	}
 	return (split);
@@ -55,13 +55,13 @@ static void	sort(t_data *data, int min, int size, int rr)
 		if (rr)
 		{
 			while (loop--)
-				rra(data);
+				rra(data, 1);
 		}
 		sort(data, pivot, size - (size / 2), rr);
 		back(data, min, size / 2);
 	}
 	if (data->a->index != min)
-		sa(data);
+		sa(data, 1);
 }
 
 static void	back(t_data *data, int min, int size)
@@ -76,19 +76,19 @@ static void	back(t_data *data, int min, int size)
 		pivot = split(data, min, size, 'a');
 		if (min)
 			while (loop--)
-				rrb(data);
+				rrb(data, 1);
 		sort(data, pivot, size - (size / 2), 1);
 		back(data, min, (size / 2));
 	}
 	else if (size == 2)
 	{
 		if (data->b->index == min)
-			sb(data);
-		pa(data);
-		pa(data);
+			sb(data, 1);
+		pa(data, 1);
+		pa(data, 1);
 	}
 	else
-		pa(data);
+		pa(data, 1);
 }
 
 void	complexalgorithm(t_data *data)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   op_swap.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:28:12 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 12:38:19 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:17:19 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ static int	swap(t_stack **stack)
 	return (1);
 }
 
-void	sa(t_data *data)
+void	sa(t_data *data, int out)
 {
-	if (swap(&data->a))
+	if (swap(&data->a) && out)
 	{
 		ft_printf(1, "sa\n");
 		data->moves.total_ops += 1;
@@ -35,9 +35,9 @@ void	sa(t_data *data)
 	}
 }
 
-void	sb(t_data *data)
+void	sb(t_data *data, int out)
 {
-	if (swap(&data->b))
+	if (swap(&data->b) && out)
 	{
 		ft_printf(1, "sb\n");
 		data->moves.total_ops += 1;
@@ -45,9 +45,9 @@ void	sb(t_data *data)
 	}
 }
 
-void	ss(t_data *data)
+void	ss(t_data *data, int out)
 {
-	if (swap(&data->a) | swap(&data->b))
+	if ((swap(&data->a) | swap(&data->b)) && out)
 	{
 		ft_printf(1, "ss\n");
 		data->moves.total_ops += 1;
