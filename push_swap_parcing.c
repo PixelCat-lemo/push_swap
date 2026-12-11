@@ -6,7 +6,7 @@
 /*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 11:21:14 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 15:29:34 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/11 10:03:42 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,13 +81,13 @@ static int	parce_arguments(char *arg, t_data *data)
 
 static int	parse_algorithm(char *arg, t_data *data)
 {
-	if (ft_strncmp(arg, "--simple", 9) == 0)
+	if (ft_strcmp(arg, "--simple") == 0)
 		data->algorithm = SIMPLE;
-	else if (ft_strncmp(arg, "--medium", 9) == 0)
+	else if (ft_strcmp(arg, "--medium") == 0)
 		data->algorithm = MEDIUM;
-	else if (ft_strncmp(arg, "--complex", 9) == 0)
+	else if (ft_strcmp(arg, "--complex") == 0)
 		data->algorithm = COMPLEX;
-	else if (ft_strncmp(arg, "--adaptive", 9) == 0)
+	else if (ft_strcmp(arg, "--adaptive") == 0)
 		data->algorithm = ADAPTIVE;
 	else
 		return (0);
@@ -103,7 +103,7 @@ int	parse_input(int argc, char **argv, t_data *data)
 	algorithm_selected = 0;
 	while (index < argc)
 	{
-		if (ft_strncmp(argv[index], "--bench", 9) == 0)
+		if (ft_strcmp(argv[index], "--bench") == 0)
 		{
 			data->bench = 1;
 			index++;

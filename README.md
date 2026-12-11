@@ -11,15 +11,18 @@
 	<li><a href="#Resources">Resources</a></li>
 </ul>
 
-<h2 id="Description">Description</h2>
+<h2 id="Description"></h2>
 
+## Description
 Push_swap is a 42 School project focused on algorithm design, sorting strategies, and optimization.
 
 The goal of the project is to sort a stack of integers using a second auxiliary stack and a restricted set of operations, while minimizing the total number of instructions.
 
 The program receives a list of integers as arguments, validates the input, and generates a sequence of operations that sorts the numbers in ascending order in stack A.
 
-<h2>Features</h2>
+<h2 id="Features"></h2>
+
+## Features
 The project uses two stacks:
 
 | | |
@@ -70,16 +73,18 @@ Optional benchmarking mode.<br>
 Custom stack implementation using linked lists.<br>
 Integer indexing to simplify sorting operations.<br>
 
-<h2 id="Instructions">Instructions</h2>
-Requirements<br>
+<h2 id="Instructions"></h2>
+
+## Instructions
+Requirements:<br>
 GCC or another C compiler.<br>
 GNU Make.<br>
 A Unix-based environment (Linux or macOS).<br>
 <h3>Compilation</h3>
 Clone the repository:<br>
 bash
-<pre><code>git clone < your-repository-url ></code></pre>
-
+<pre><code>git clone < repository-url ></code></pre>
+<br>
 
 Compile the project:<br>
 bash
@@ -90,10 +95,11 @@ bash
 
 <h3>Execution</h3>
 
-Run the program by passing integers as arguments:<br>
+Run the executable by passing integers as arguments:<br>
+
 bash
 <pre><code>./push_swap 4 67 3 87 23</pre></code>
-
+<br>
 You can also pass multiple integers in a single quoted argument:<br>
 bash
 <pre><code>./push_swap "4 67 3 87 23"</pre></code>
@@ -136,8 +142,9 @@ Recompile everything:<br>
 bash
 <pre><code>make re</pre></code>
 
-<h2 id="Resources">Resources</h2>
+<h2 id="Resources"></h2>
 
+## Resources
 The following resources were useful for understanding the concepts behind this project and developing its sorting strategies.
 
 Documentation and references<br>
@@ -159,3 +166,21 @@ Code review: Discussing possible improvements in code organization, readability,
 Debugging assistance: Helping understand potential edge cases and identify possible problems during development.<br>
 
 All implementation decisions, code integration, testing, and final validation were carried out by the group.<br>
+
+#### Contribuitions
+
+##### pde-lemo
+
+The student pde-lemo was responsible for implementing the input parsing system, developing an initial algorithm for testing purposes, and creating the medium chunk-based sorting algorithm. 
+Additional contributions included implementing the benchmark printing functionality and modifying ft_printf to support the benchmark option.
+
+Other responsibilities included adapting the linked list functions to the new structure, implementing algorithm selection and disorder calculation, handling input validation and duplicate detection, and creating the Makefile.
+
+##### pde-paiv
+
+The student pde-paiv was responsible for implementing the operations used to manipulate elements between stacks, such as pa, sa, and pb. 
+Additionally, the student developed the final simple and complex sorting algorithms, implemented the indexing function to assign values based on ascending order, and created several essential auxiliary functions used throughout the algorithms.
+
+##### Shared Contributions
+
+Both students collaborated on the development of the README and header file, contributing to the project's documentation and overall structure.
