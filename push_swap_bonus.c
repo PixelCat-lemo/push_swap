@@ -6,7 +6,7 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 20:29:22 by pde-paiv          #+#    #+#             */
-/*   Updated: 2026/12/15 16:38:48 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:04:09 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	read_line(char *op)
 	r = read(0, &c, 1);
 	while (r > 0 && c != '\n')
 	{
-		if (i == 3)
+		if (i == 3 || c == '\0')
 			return (-1);
 		op[i] = c;
 		i++;
@@ -67,7 +67,7 @@ static int	exec_op(t_data *data, char *op)
 
 static int	op_loop(t_data *data)
 {
-	char	op[4];
+	char	op[5];
 	int		r;
 
 	r = read_line(op);
