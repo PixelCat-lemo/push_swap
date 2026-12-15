@@ -6,7 +6,7 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 20:29:22 by pde-paiv          #+#    #+#             */
-/*   Updated: 2026/12/10 20:54:23 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:38:48 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ static int	stack_check(t_data *data)
 	temp = data->a;
 	if (data->b)
 		return (0);
-	while (temp)
+	while (temp && temp->next)
 	{
 		if (temp->value > temp->next->value)
 			return (0);

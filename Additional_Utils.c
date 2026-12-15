@@ -6,7 +6,7 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:38:50 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 20:03:56 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:22:13 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,13 +25,6 @@ void	free_split(char **arr)
 		i++;
 	}
 	free(arr);
-}
-
-void	free_data(t_data *data)
-{
-	ft_stackclear(&data->a);
-	ft_stackclear(&data->b);
-	free(data);
 }
 
 int	ft_sqrt(int nb)
@@ -75,4 +68,15 @@ int	ft_strcmp(const char *s1, const char *s2)
 	while (s1[i] && s2[i] && s1[i] == s2[i])
 		i++;
 	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+}
+
+t_data	*init_data(void)
+{
+	t_data	*data;
+
+	data = ft_calloc(1, sizeof(t_data));
+	if (!data)
+		return (NULL);
+	data->algorithm = ADAPTIVE;
+	return (data);
 }

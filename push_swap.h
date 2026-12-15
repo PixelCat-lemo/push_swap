@@ -6,17 +6,15 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:58:30 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 20:30:46 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:22:41 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdarg.h>
 # include <limits.h>
 # include <stdlib.h>
-# include <stdio.h>
 # include <unistd.h>
 # include "ft_printf/ft_printf.h"
 
@@ -118,8 +116,6 @@ validate them, and add them to stack A. */
 void			indexer(t_data *data);	// indexes the values in stack a;
 
 /*===========================push_swap.c============================*/
-/*Used to initiate the data lst empty*/
-t_data			*init_data(void);
 
 /* calculates the disorder of the list*/
 double			disordercalc(t_stack *a);
@@ -166,6 +162,9 @@ t_stack			*ft_stacklast(t_stack *stack);
 void			free_split(char **arr);
 
 int				ft_sqrt(int nb);
+
+/*Used to initiate the data lst empty*/
+t_data			*init_data(void);
 
 int				decimal_disorder(double num);
 int				print_strategy(t_data *data);

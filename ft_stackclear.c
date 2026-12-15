@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_stackclear.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/29 14:42:19 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/07 11:58:52 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:21:51 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,4 +32,11 @@ void	ft_stackdelone(t_stack *stack)
 	if (!stack)
 		return ;
 	free(stack);
+}
+
+void	free_data(t_data *data)
+{
+	ft_stackclear(&data->a);
+	ft_stackclear(&data->b);
+	free(data);
 }

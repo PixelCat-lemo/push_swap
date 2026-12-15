@@ -13,6 +13,12 @@ SRCS = Additional_Utils.c ft_stack_add.c ft_stackclear.c ft_stacklast.c\
 		push_swap_index.c push_swap_parcing.c
 OBJS = $(SRCS:.c=.o)
 
+BONUS = checker
+BONUS_SRCS = Additional_Utils.c push_swap_bonus.c push_swap_parcing.c\
+			ft_stackclear.c op_push.c op_rotate.c op_rrotate.c op_swap.c\
+			ft_stack_new.c ft_stack_add.c ft_stacklast.c
+BONUS_OBJS = $(BONUS_SRCS:.c=.o)
+
 all: $(NAME)
 
 $(NAME): $(OBJS) $(FTPRINT)
@@ -24,14 +30,27 @@ $(FTPRINT):
 %.o: %.c
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
+bonus: $(BONUS)
+
+$(BONUS): $(BONUS_OBJS) $(FTPRINT)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) $(FTPRINT) -o $(BONUS)
+
+$(FTPRINT):
+	$(MAKE) -C $(FTPRINT_DIR)
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+
 clean:
 	rm -f $(OBJS)
+	rm -f $(BONUS_OBJS)
 	$(MAKE) -C $(FTPRINT_DIR) clean
 
 fclean: clean
 	rm -f $(NAME)
+	rm -f $(BONUS)
 	$(MAKE) -C $(FTPRINT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re

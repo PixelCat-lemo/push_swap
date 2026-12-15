@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
+/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:45:02 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 17:16:05 by pde-lemo         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:04:33 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,6 @@
 // O(n√n)
 // O(n log n)
 // sort stack A
-t_data	*init_data(void)
-{
-	t_data	*data;
-
-	data = ft_calloc(1, sizeof(t_data));
-	if (!data)
-		return (NULL);
-	data->algorithm = ADAPTIVE;
-	return (data);
-}
 
 double	disordercalc(t_stack *a)
 {
