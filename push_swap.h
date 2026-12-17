@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 13:58:30 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/17 17:37:05 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:20:01 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -169,7 +169,7 @@ t_data			*init_data(void);
 int				decimal_disorder(double num);
 int				print_strategy(t_data *data);
 int				movescount(t_data *data);
-unsigned long	ft_abs(unsigned long n);
+int				ft_abs(int n);
 int				print_benchmark(t_data *data);
 void			free_data(t_data *data);
 int				ft_strcmp(const char *s1, const char *s2);

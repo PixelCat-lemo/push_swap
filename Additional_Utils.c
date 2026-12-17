@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Additional_Utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:38:50 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/15 16:22:13 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:22:26 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,11 +53,11 @@ int	ft_sqrt(int nb)
 	return (i);
 }
 
-unsigned long	ft_abs(unsigned long n)
+int	ft_abs(int n)
 {
 	if (n < 0)
-		return ((unsigned long)(-n));
-	return ((unsigned long)n);
+		return (-n);
+	return (n);
 }
 
 int	ft_strcmp(const char *s1, const char *s2)
