@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap_alg_medium.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
+/*   By: pde-lemo <pde-lemo@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 17:35:58 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 20:19:19 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:35:49 by pde-lemo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,18 @@
 
 static void	push_back_sorted(t_data *data, size_t size)
 {
-	int	position;
+	int		position;
+	size_t	b_size;
 
+	b_size = ft_stacksize(data->b);
 	while (size > 0)
 	{
-		position = pos(data->b, size - 1, ft_stacksize(data->b));
+		position = pos(data->b, size - 1, b_size);
 		if (position == INT_MAX)
 			return ;
 		extract(data, position, 'a');
 		size--;
+		b_size--;
 	}
 }
 
@@ -40,32 +43,35 @@ static size_t	count_chunk(t_stack *a, size_t start, size_t end)
 	return (count);
 }
 
-static int	find_closest_chunk(t_data *data, size_t start, size_t end)
+static int	find_closest_chunk(t_data *data, size_t start, size_t end,
+	size_t size)
 {
 	t_stack	*temp;
 	int		position;
 	int		best;
-	int		size;
 
 	temp = data->a;
-	size = ft_stacksize(data->a);
+	position = 0;
 	best = INT_MAX;
 	while (temp)
 	{
 		if ((size_t)temp->index >= start && (size_t)temp->index <= end)
 		{
-			position = pos(data->a, temp->index, size);
-			if (position == INT_MAX)
-				return (INT_MAX);
-			if (best == INT_MAX || ft_abs(position) < ft_abs(best))
-				best = position;
+			if (position <= size / 2)
+			{
+				if (best == INT_MAX || position < ft_abs(best))
+					best = position;
+			}
+			else if (best == INT_MAX || size - position < ft_abs(best))
+				best = position - size;
 		}
 		temp = temp->next;
+		position++;
 	}
 	return (best);
 }
 
-static void	push_chunk(t_data *data, size_t start, size_t end)
+static void	push_chunk(t_data *data, size_t start, size_t end, size_t size)
 {
 	size_t	remaining;
 	int		position;
@@ -75,11 +81,12 @@ static void	push_chunk(t_data *data, size_t start, size_t end)
 	middle = start + (end - start) / 2;
 	while (remaining > 0)
 	{
-		position = find_closest_chunk(data, start, end);
+		position = find_closest_chunk(data, start, end, size);
 		extract(data, position, 'b');
 		if (data->b && (size_t)data->b->index < middle)
 			rb(data, 1);
 		remaining--;
+		size--;
 	}
 }
 
@@ -100,7 +107,7 @@ void	mediumalgorithm(t_data *data)
 		end = start + chunksize - 1;
 		if (end >= lstasize)
 			end = lstasize - 1;
-		push_chunk(data, start, end);
+		push_chunk(data, start, end, lstasize);
 		start += chunksize;
 	}
 	push_back_sorted(data, lstasize);
