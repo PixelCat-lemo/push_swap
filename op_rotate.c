@@ -6,7 +6,7 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:34:47 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 20:16:02 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:46:08 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,10 @@ static int	rotate(t_stack **stack)
 
 void	ra(t_data *data, int out)
 {
-	if (rotate(&data->a) && out)
+	if (rotate(&data->a))
 	{
-		ft_printf(1, "ra\n");
+		if (out)
+			ft_printf(1, "ra\n");
 		data->moves.total_ops += 1;
 		data->moves.ra_ops += 1;
 	}
@@ -40,9 +41,10 @@ void	ra(t_data *data, int out)
 
 void	rb(t_data *data, int out)
 {
-	if (rotate(&data->b) && out)
+	if (rotate(&data->b))
 	{
-		ft_printf(1, "rb\n");
+		if (out)
+			ft_printf(1, "rb\n");
 		data->moves.total_ops += 1;
 		data->moves.rb_ops += 1;
 	}
@@ -50,9 +52,10 @@ void	rb(t_data *data, int out)
 
 void	rr(t_data *data, int out)
 {
-	if ((rotate(&data->a) | rotate(&data->b)) && out)
+	if ((rotate(&data->a) | rotate(&data->b)))
 	{
-		ft_printf(1, "rr\n");
+		if (out)
+			ft_printf(1, "rr\n");
 		data->moves.total_ops += 1;
 		data->moves.rr_ops += 1;
 	}

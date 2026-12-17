@@ -6,7 +6,7 @@
 /*   By: pde-paiv <pde-paiv@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:28:12 by pde-lemo          #+#    #+#             */
-/*   Updated: 2026/12/10 20:17:19 by pde-paiv         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:48:40 by pde-paiv         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,10 @@ static int	swap(t_stack **stack)
 
 void	sa(t_data *data, int out)
 {
-	if (swap(&data->a) && out)
+	if (swap(&data->a))
 	{
-		ft_printf(1, "sa\n");
+		if (out)
+			ft_printf(1, "sa\n");
 		data->moves.total_ops += 1;
 		data->moves.sa_ops += 1;
 	}
@@ -37,9 +38,10 @@ void	sa(t_data *data, int out)
 
 void	sb(t_data *data, int out)
 {
-	if (swap(&data->b) && out)
+	if (swap(&data->b))
 	{
-		ft_printf(1, "sb\n");
+		if (out)
+			ft_printf(1, "sb\n");
 		data->moves.total_ops += 1;
 		data->moves.sb_ops += 1;
 	}
@@ -47,9 +49,10 @@ void	sb(t_data *data, int out)
 
 void	ss(t_data *data, int out)
 {
-	if ((swap(&data->a) | swap(&data->b)) && out)
+	if ((swap(&data->a) | swap(&data->b)))
 	{
-		ft_printf(1, "ss\n");
+		if (out)
+			ft_printf(1, "ss\n");
 		data->moves.total_ops += 1;
 		data->moves.ss_ops += 1;
 	}

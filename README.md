@@ -6,23 +6,21 @@
 
 <ul>
 	<li><a href="#Description">Description</a></li>
-	<li><a href="#Features">Features</a></li>
+	<li><a href="#Algorithms">Algorithms</a></li>
 	<li><a href="#Instructions">Instructions</a></li>
+	<li><a href="#Bonus">Bonues</a></li>
 	<li><a href="#Resources">Resources</a></li>
 </ul>
 
-<h2 id="Description"></h2>
 
-## Description
+<h2 id="Description">Description</h2>
+
 Push_swap is a 42 School project focused on algorithm design, sorting strategies, and optimization.
 
 The goal of the project is to sort a stack of integers using a second auxiliary stack and a restricted set of operations, while minimizing the total number of instructions.
 
 The program receives a list of integers as arguments, validates the input, and generates a sequence of operations that sorts the numbers in ascending order in stack A.
 
-<h2 id="Features"></h2>
-
-## Features
 The project uses two stacks:
 
 | | |
@@ -49,9 +47,9 @@ This implementation includes four algorithm modes:
 
 | | |
 | - | - |
-| SIMPLE | A basic sorting strategy intended for small disorder inputs.
+| SIMPLE | A simple min/max extraction algorithm intended for small disorder inputs.
 | MEDIUM | A chunk-based sorting algorithm that divides the numbers into smaller groups to optimize their movement between stacks.
-| COMPLEX | An LSD Radix Sort implementation using indexed values to sort numbers efficiently.
+| COMPLEX | A quick sort algorithm based on stack size for element pivoting.
 | ADAPTIVE | Automatically selects a sorting strategy according to the initial disorder of the stack.
 
 <h3>Disorder calculation</h3>
@@ -64,6 +62,10 @@ Disorder is calculated by comparing pairs of elements and counting how many are 
 
 This value can be used by the adaptive algorithm to select an appropriate sorting strategy.
 
+<h3>Interger Indexing</h3>
+
+All intergers are indexed in ascending order based on their value compared to every other member of the stack and the algorithms implemented sort the numbers based on this index.
+
 <h3>Additional features</h3>
 Input validation, including integer range checks.<br>
 Detection of duplicate values.<br>
@@ -73,9 +75,24 @@ Optional benchmarking mode.<br>
 Custom stack implementation using linked lists.<br>
 Integer indexing to simplify sorting operations.<br>
 
-<h2 id="Instructions"></h2>
 
-## Instructions
+<h2 id="Algorithms"> Algorithms</h2>
+
+<h3>Simple</h3>
+A quadratic time complexity algorithm (O(n²)) ideal for disorder rate under 0.2.
+
+Due to the limitations of the operations avaliable a min/max extraction algorithm was chosen, aiming to extract extrema at the lowest operation cost possible and returning them to the stack sorted.
+
+<h3>Medium</h3>
+A subquadratic time complexity algorithm (O(n√n)) ideal for a disorder rate between 0.2 and 0.5 (excluded).
+
+<h3>Complex</h3>
+A superlinear time complexity algorithm (O(n log n)) ideal for a disorder rate greater than or equal to 0.5.
+
+Being relatively easy to implement with the operations avaliable and considering its slight improvement in performance compared to other superlinear algorithms such as radix sorting a quick sort algorithm was chosen to recursively split the stack to reach groups of easily sorted two elements, while keeping track of their position and returning them to the stack sorted.
+
+<h2 id="Instructions">Instructions</h2>
+
 Requirements:<br>
 GCC or another C compiler.<br>
 GNU Make.<br>
@@ -88,7 +105,7 @@ bash
 
 Compile the project:<br>
 bash
-<pre><code>make</pre></code>
+<pre><code>make</code></pre>
 
 
 *This generates the push_swap executable.*
@@ -98,11 +115,11 @@ bash
 Run the executable by passing integers as arguments:<br>
 
 bash
-<pre><code>./push_swap 4 67 3 87 23</pre></code>
+<pre><code>./push_swap 4 67 3 87 23</code></pre>
 <br>
 You can also pass multiple integers in a single quoted argument:<br>
 bash
-<pre><code>./push_swap "4 67 3 87 23"</pre></code>
+<pre><code>./push_swap "4 67 3 87 23"</code></pre>
 
 *The program outputs the sequence of operations required to sort Stack A.*
 
@@ -113,7 +130,7 @@ bash
 <pre><code>./push_swap --simple 4 67 3 87 23
 ./push_swap --medium 4 67 3 87 23
 ./push_swap --complex 4 67 3 87 23
-./push_swap --adaptive 4 67 3 87 23</pre></code>
+./push_swap --adaptive 4 67 3 87 23</code></pre>
 
 
 *If no algorithm is specified, the program uses its default algorithm selection mechanism based on the input disorder.*
@@ -122,7 +139,7 @@ bash
 
 Benchmark mode allows you to evaluate the sorting algorithm's performance and compare the number of operations generated.<br>
 bash
-<pre><code>./push_swap --bench 4 67 3 87 23</pre></code>
+<pre><code>./push_swap --bench 4 67 3 87 23</code></pre>
 
 *Note: Adapt the command-line options above to match the exact flags implemented in your argument parser.*
 
@@ -130,29 +147,31 @@ bash
 
 Remove object files:<br>
 bash
-<pre><code>make clean</pre></code>
+<pre><code>make clean</code></pre>
 
 
 Remove object files and the executable:<br>
 bash
-<pre><code>make fclean</pre></code>
+<pre><code>make fclean</code></pre>
 
 
 Recompile everything:<br>
 bash
-<pre><code>make re</pre></code>
+<pre><code>make re</code></pre>
 
-<h2 id="Resources"></h2>
 
-## Resources
+<h2 id="Bonus">Bonus</h2>
+
+
+<h2 id="Resources">Resources</h2>
+
 The following resources were useful for understanding the concepts behind this project and developing its sorting strategies.
 
 Documentation and references<br>
 42 School – Project guidelines and subject documentation.<br>
 C Programming Language – C language reference.<br>
 Linked Lists – Understanding linked-list data structures.<br>
-Bubble Sort – Basic sorting algorithm concepts.<br>
-Radix Sort – Understanding LSD Radix Sort.<br>
+Sorting Algorithms - Algorithm implementation<br>
 Big O Notation – Algorithm complexity and performance analysis.<br>
 AI usage<br>
 
@@ -180,6 +199,8 @@ Other responsibilities included adapting the linked list functions to the new st
 
 The student pde-paiv was responsible for implementing the operations used to manipulate elements between stacks, such as pa, sa, and pb. 
 Additionally, the student developed the final simple and complex sorting algorithms, implemented the indexing function to assign values based on ascending order, and created several essential auxiliary functions used throughout the algorithms.
+
+The bonus segment of the project was implemented by the student.
 
 ##### Shared Contributions
 
